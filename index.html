@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESGMusic — Fair value. Greener records.</title>
+<meta name="description" content="ESGMusic is an independent initiative, founded in 2022 by Taejin (Brian) Um, on fair distribution and environmental sustainability in the music industry.">
+<meta property="og:title" content="ESGMusic — Fair value. Greener records.">
+<meta property="og:description" content="An independent initiative on fair distribution and a greener recorded-music industry.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#0e1512; --bg2:#131d18; --ink:#eef1ec; --mute:#9fb0a5; --line:#24342c;
+    --accent:#7fd6a0; --accent2:#e8c27a;
+    --serif:"Iowan Old Style","Palatino Linotype",Georgia,"Noto Serif KR","Apple SD Gothic Neo","Malgun Gothic",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  html[lang="ko"] .en{display:none}
+  html[lang="en"] .ko{display:none}
+
+  .wrap{max-width:960px;margin:0 auto;padding:0 24px}
+  header.top{position:sticky;top:0;z-index:10;background:rgba(14,21,18,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+  .logo{font-family:var(--serif);font-weight:700;letter-spacing:.02em;text-decoration:none}
+  .logo b{color:var(--accent)}
+  nav{display:flex;gap:22px;align-items:center;font-size:14px;color:var(--mute)}
+  nav a{text-decoration:none}
+  nav a:hover{color:var(--ink)}
+  .lang{border:1px solid var(--line);background:none;color:var(--mute);font:inherit;font-size:12px;padding:4px 10px;border-radius:999px;cursor:pointer}
+  .lang:hover{color:var(--ink);border-color:var(--mute)}
+
+  .hero{padding:110px 0 90px;border-bottom:1px solid var(--line);
+    background:radial-gradient(900px 400px at 85% -10%,rgba(127,214,160,.13),transparent 60%)}
+  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+  h1{font-family:var(--serif);font-weight:700;font-size:clamp(40px,7vw,72px);line-height:1.08;margin:18px 0 26px;letter-spacing:-.01em}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{max-width:620px;font-size:19px;color:#cfd8d1}
+  .cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-size:15px;text-decoration:none;border:1px solid var(--accent);color:var(--bg);background:var(--accent);font-weight:600}
+  .btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+  .btn.ghost:hover{border-color:var(--mute)}
+
+  section{padding:84px 0;border-bottom:1px solid var(--line)}
+  .kicker{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+  h2{font-family:var(--serif);font-size:clamp(28px,4vw,40px);line-height:1.2;margin-bottom:22px;letter-spacing:-.005em}
+  p.body{max-width:680px;color:#cfd8d1;margin-bottom:16px}
+
+  .timeline{margin-top:40px;position:relative;padding-left:34px}
+  .timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line)}
+  .step{position:relative;margin-bottom:38px}
+  .step::before{content:"";position:absolute;left:-34px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .step.now::before{background:var(--accent)}
+  .year{font-family:var(--serif);font-size:15px;color:var(--accent2);letter-spacing:.06em}
+  .step h3{font-family:var(--serif);font-size:23px;margin:2px 0 8px}
+  .step p{max-width:640px;color:#cfd8d1}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:34px}
+  .card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:26px}
+  .card .letter{font-family:var(--serif);font-size:44px;line-height:1;color:var(--accent)}
+  .card h3{font-family:var(--serif);font-size:20px;margin:14px 0 8px}
+  .card p{font-size:15px;color:var(--mute)}
+  .card .tag{display:inline-block;margin-top:14px;font-size:12px;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+  .premise{margin-top:34px;padding:22px 26px;border-left:3px solid var(--accent);background:var(--bg2);border-radius:0 12px 12px 0;max-width:680px;font-family:var(--serif);font-size:19px}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+  .partner{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:26px}
+  .partner h3{font-family:var(--serif);font-size:20px;margin-bottom:8px}
+  .partner p{font-size:15px;color:var(--mute)}
+
+  footer{padding:46px 0 70px;color:var(--mute);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  @media(max-width:760px){
+    nav a.hide-m{display:none}
+    .grid{grid-template-columns:1fr}
+    .two{grid-template-columns:1fr}
+    .hero{padding:80px 0 64px}
+    section{padding:64px 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top">ESG<b>Music</b></a>
+    <nav>
+      <a class="hide-m" href="#story"><span class="en">Story</span><span class="ko">스토리</span></a>
+      <a class="hide-m" href="#framework"><span class="en">Framework</span><span class="ko">프레임워크</span></a>
+      <a class="hide-m" href="#writing"><span class="en">Writing</span><span class="ko">글</span></a>
+      <a class="hide-m" href="#about"><span class="en">About</span><span class="ko">소개</span></a>
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language">KO / EN</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="en">ESGMusic Initiative · Since 2022</span><span class="ko">ESGMusic 이니셔티브 · 2022년 시작</span></div>
+    <h1>
+      <span class="en">Fair value.<br><em>Greener</em> records.</span>
+      <span class="ko">공정한 분배,<br><em>더 푸른</em> 음반산업.</span>
+    </h1>
+    <p class="lede">
+      <span class="en">An independent initiative to redesign how the music industry shares value, and how it treats the planet. Founded by Taejin (Brian) Um.</span>
+      <span class="ko">음악산업이 가치를 나누는 방식, 그리고 지구를 대하는 방식을 다시 설계하는 독립 이니셔티브. 설립자: Taejin (Brian) Um.</span>
+    </p>
+    <div class="cta">
+      <a class="btn" href="#story"><span class="en">Read the story</span><span class="ko">스토리 보기</span></a>
+      <a class="btn ghost" href="https://tju2009.medium.com" target="_blank" rel="noopener"><span class="en">Follow on Medium</span><span class="ko">Medium에서 보기</span></a>
+    </div>
+  </div>
+</div>
+
+<section id="story">
+  <div class="wrap">
+    <div class="kicker"><span class="en">The story</span><span class="ko">스토리</span></div>
+    <h2><span class="en">One question, two chapters.</span><span class="ko">하나의 질문, 두 개의 챕터.</span></h2>
+    <p class="body">
+      <span class="en">Who gets paid, how much, and who decides? ESGMusic grew out of that question, first on the money side, then on the environmental side.</span>
+      <span class="ko">누가, 얼마를, 어떤 구조로 받는가? ESGMusic은 이 질문에서 출발했고, 처음엔 돈의 흐름에서, 이후엔 환경의 문제로 확장되었다.</span>
+    </p>
+
+    <div class="timeline">
+      <div class="step">
+        <div class="year">2022</div>
+        <h3><span class="en">The initiative begins: fair distribution</span><span class="ko">이니셔티브의 시작: 공정한 분배</span></h3>
+        <p>
+          <span class="en">ESGMusic started as a movement centered on fair distribution: how revenue flows from listeners to the people who make the music, and whether the structure behind that flow is fair.</span>
+          <span class="ko">ESGMusic은 공정한 분배를 중심에 둔 무브먼트로 시작했다. 청취자에게서 나온 수익이 음악을 만드는 사람들에게 어떻게 흘러가는지, 그리고 그 흐름을 만드는 구조가 공정한지를 묻는 일이었다.</span>
+        </p>
+      </div>
+      <div class="step">
+        <div class="year">2024</div>
+        <h3><span class="en">The environmental turn</span><span class="ko">환경으로의 확장</span></h3>
+        <p>
+          <span class="en">From 2024, the research widened to environmental sustainability in the recorded-music industry. The lens stayed the same: who bears the cost, who captures the value, and what structure decides it.</span>
+          <span class="ko">2024년부터 연구는 음반산업의 친환경 이슈로 넓어졌다. 보는 렌즈는 같다. 누가 비용을 부담하고, 누가 가치를 가져가며, 어떤 구조가 그것을 결정하는가.</span>
+        </p>
+      </div>
+      <div class="step now">
+        <div class="year"><span class="en">Now</span><span class="ko">현재</span></div>
+        <h3><span class="en">The ESGMusic hub</span><span class="ko">ESGMusic 허브</span></h3>
+        <p>
+          <span class="en">This hub brings the work together as an independent body of ideas, frameworks and research notes. New essays are published on Medium as the research develops.</span>
+          <span class="ko">이 허브는 그동안의 작업을 독립적인 아이디어, 프레임워크, 리서치 노트로 모은다. 새 글은 연구가 진행되는 대로 Medium에 계속 올라온다.</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="framework">
+  <div class="wrap">
+    <div class="kicker"><span class="en">Framework</span><span class="ko">프레임워크</span></div>
+    <h2><span class="en">One lens, three levers.</span><span class="ko">하나의 렌즈, 세 개의 레버.</span></h2>
+    <p class="body">
+      <span class="en">ESGMusic reads the industry as a system. The environmental, social and governance questions are different faces of the same structure.</span>
+      <span class="ko">ESGMusic은 음악산업을 하나의 시스템으로 읽는다. 환경, 사회, 지배구조의 질문은 같은 구조의 서로 다른 얼굴이다.</span>
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="letter">E</div>
+        <h3><span class="en">Environmental</span><span class="ko">환경</span></h3>
+        <p><span class="en">The sustainability of how recorded music is made, manufactured and distributed.</span><span class="ko">음반이 만들어지고, 제조되고, 유통되는 방식의 지속가능성.</span></p>
+        <span class="tag"><span class="en">Research since 2024</span><span class="ko">2024년부터 연구</span></span>
+      </div>
+      <div class="card">
+        <div class="letter">S</div>
+        <h3><span class="en">Social</span><span class="ko">사회</span></h3>
+        <p><span class="en">Fair distribution to creators, performers and rights holders. The origin of the movement.</span><span class="ko">창작자, 실연자, 권리자에게 돌아가는 공정한 분배. 무브먼트의 출발점.</span></p>
+        <span class="tag"><span class="en">Since 2022</span><span class="ko">2022년부터</span></span>
+      </div>
+      <div class="card">
+        <div class="letter">G</div>
+        <h3><span class="en">Governance</span><span class="ko">지배구조</span></h3>
+        <p><span class="en">The rules, collective management systems, contracts and data that decide how value is split.</span><span class="ko">가치를 어떻게 나눌지 결정하는 규칙, 집중관리 체계, 계약, 데이터.</span></p>
+        <span class="tag"><span class="en">The structural lever</span><span class="ko">구조적 레버</span></span>
+      </div>
+    </div>
+
+    <div class="premise">
+      <span class="en">Our premise: outcomes follow structure and incentives, not narrative alone.</span>
+      <span class="ko">우리의 전제: 결과는 서사만이 아니라 구조와 인센티브를 따라간다.</span>
+    </div>
+  </div>
+</section>
+
+<section id="writing">
+  <div class="wrap">
+    <div class="kicker"><span class="en">Writing</span><span class="ko">글</span></div>
+    <h2><span class="en">Essays, as the research develops.</span><span class="ko">연구가 진행되는 대로, 에세이로.</span></h2>
+    <p class="body">
+      <span class="en">The ESGMusic series is published on Medium. This hub keeps the story and the framework in one place; Medium carries the ongoing work.</span>
+      <span class="ko">ESGMusic 시리즈는 Medium에 연재된다. 이 허브는 스토리와 프레임워크를 한곳에 두고, 진행 중인 작업은 Medium이 담는다.</span>
+    </p>
+    <div class="cta">
+      <a class="btn" href="https://tju2009.medium.com" target="_blank" rel="noopener"><span class="en">Read on Medium</span><span class="ko">Medium에서 읽기</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="about" style="border-bottom:none">
+  <div class="wrap two">
+    <div>
+      <div class="kicker"><span class="en">About</span><span class="ko">소개</span></div>
+      <h2><span class="en">Built by Taejin (Brian) Um.</span><span class="ko">Taejin (Brian) Um의 작업.</span></h2>
+      <p class="body">
+        <span class="en">U.S.-trained attorney and policy strategist based in South Korea, working across music-industry regulation, AI policy and government relations. ESGMusic is his independent body of work.</span>
+        <span class="ko">한국을 기반으로 활동하는 미국 변호사이자 정책 전략가. 음악산업 규제, AI 정책, 정부 관계를 아우르며 일한다. ESGMusic은 그의 독립적인 작업이다.</span>
+      </p>
+    </div>
+    <div class="partner">
+      <div class="kicker"><span class="en">Collaboration</span><span class="ko">협력</span></div>
+      <h3>K-Link Global</h3>
+      <p>
+        <span class="en">K-Link Global participates as a collaborating partner. ESGMusic remains an independent initiative.</span>
+        <span class="ko">K-Link Global은 협력 파트너로 참여한다. ESGMusic은 독립 이니셔티브로 유지된다.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Taejin (Brian) Um · ESGMusic</div>
+    <div>
+      <a href="https://tju2009.medium.com" target="_blank" rel="noopener">Medium</a> ·
+      <a href="https://github.com/tju2009g" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var html=document.documentElement, btn=document.getElementById('langBtn');
+  var saved=null; try{saved=localStorage.getItem('esgmusic-lang');}catch(e){}
+  var lang=saved||((navigator.language||'en').toLowerCase().indexOf('ko')===0?'ko':'en');
+  function set(l){html.setAttribute('lang',l);try{localStorage.setItem('esgmusic-lang',l);}catch(e){}}
+  set(lang);
+  btn.addEventListener('click',function(){set(html.getAttribute('lang')==='ko'?'en':'ko');});
+})();
+</script>
+</body>
+</html>
